@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-const baseURL =
-  "https://ai-diet-planner-backend-production-ee54.up.railway.app/api";
+const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 export const api = axios.create({
   baseURL,
@@ -18,7 +17,8 @@ api.interceptors.request.use(
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    console.log("🚀 REQUEST:", config.baseURL + config.url);
+    console.log('🚀 API BASE URL:', baseURL);
+    console.log('🚀 REQUEST:', config.baseURL + config.url);
 
     return config;
   },

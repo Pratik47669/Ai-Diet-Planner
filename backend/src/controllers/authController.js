@@ -12,9 +12,10 @@ const generateToken = (id) => {
 export const register = async (req, res) => {
   try {
     const { email, password, name } = req.body;
-    
+    const normalizedEmail = email?.trim().toLowerCase();
+
     // Check if user exists
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       return res.status(400).json({
         success: false,
@@ -28,7 +29,7 @@ export const register = async (req, res) => {
     
     // Create user
     const user = await User.create({
-      email,
+      email: normalizedEmail,
       password,
       name,
       isEmailVerified: false,
@@ -72,12 +73,13 @@ export const register = async (req, res) => {
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = email?.trim().toLowerCase();
 
-    console.log("📩 Email:", email);
+    console.log("📩 Email:", normalizedEmail);
     console.log("🔑 Password:", password);
 
     // Check if user exists
-    const user = await User.findOne({ email }).select('+password');
+    const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
     console.log("👤 User Found:", user);
 
