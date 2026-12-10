@@ -1,0 +1,18 @@
+[build]
+  # The deployable site is the Vite + React app in /frontend
+  base = "frontend"
+  # Install from the lockfile first so the Vite CLI is always available,
+  # even when the build runs without Netlify's automatic dependency install.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # @capacitor/cli (a frontend dependency) requires Node 22+
+  NODE_VERSION = "22"
+
+# Single-page app using client-side routing (react-router BrowserRouter):
+# serve index.html for any path that isn't a real file so deep links work.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
